@@ -277,7 +277,7 @@
       background: #e7eee2;
       font-size: .92rem;
     }
-    .footer { color: #eee8dc; background: #231e18; }
+    .footer { padding-bottom: env(safe-area-inset-bottom, 0px); color: #eee8dc; background: #231e18; }
     .footer-inner {
       min-height: 79px;
       display: flex;
@@ -288,7 +288,6 @@
       padding-block: 18px;
     }
     .footer p { color: #d1c5b3; font-size: .88rem; }
-    .footer-actions { display: none; }
 
     .lightbox {
       width: min(1000px, calc(100% - 32px));
@@ -380,7 +379,7 @@
         margin-block: 10px 12px;
         font-size: clamp(2.42rem, 8.5vw, 4.12rem);
       }
-      .hero-summary { font-size: 1rem; line-height: 1.48; margin-bottom: 0; }
+      .hero-summary { font-size: 1rem; line-height: 1.48; margin-bottom: 18px; }
       .section-intro { grid-template-columns: minmax(0, 1fr); }
       .section-intro { margin-bottom: 26px; }
       .photo-frame { aspect-ratio: 3 / 2; }
@@ -395,33 +394,6 @@
         scroll-snap-type: none;
         cursor: auto;
       }
-      :root {
-        --footer-action-height: calc(61px + env(safe-area-inset-bottom, 0px));
-        scroll-padding-bottom: var(--footer-action-height);
-      }
-      .footer { padding-bottom: var(--footer-action-height); }
-      .hero-inner .button { display: none; }
-      .footer-actions {
-        position: fixed;
-        z-index: 4;
-        inset: auto 0 0;
-        display: grid;
-        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-        gap: 8px;
-        padding-block: 8px calc(8px + env(safe-area-inset-bottom, 0px));
-        padding-inline: max(14px, env(safe-area-inset-left, 0px)) max(14px, env(safe-area-inset-right, 0px));
-        border-top: 1px solid #fff4e744;
-        background: #231e18;
-      }
-      .footer-actions .button {
-        min-height: 44px;
-        padding: 6px 10px;
-        font-size: .875rem;
-        font-weight: 650;
-      }
-      .footer-actions .button:focus-visible { outline-offset: -4px; }
-      .footer-catalog { border-color: #9c8a73; }
-      body:has(.preview-form :is(input, select):focus) .footer-actions { visibility: hidden; }
     }
     @media (min-width: 721px) and (max-height: 520px) {
       .hero { min-height: 100vh; min-height: 100svh; }
@@ -608,10 +580,6 @@
       <a class="brand" href="#top" aria-label="Стиль кухни, вернуться к началу">Стиль кухни</a>
       <p>Черновик сайта · Санкт-Петербург и Ленинградская область</p>
     </div>
-    <nav class="footer-actions" aria-label="Быстрые действия">
-      <a class="button footer-catalog" href="#designs">Каталог</a>
-      <a class="button button-light" href="#contacts">Обсудить проект</a>
-    </nav>
   </footer>
 
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
