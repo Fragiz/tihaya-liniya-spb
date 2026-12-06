@@ -382,12 +382,19 @@
       }
       .hero-summary { font-size: 1rem; line-height: 1.48; margin-bottom: 0; }
       .section-intro { grid-template-columns: minmax(0, 1fr); }
-      .design { flex-basis: calc(100% - 35px); }
       .section-intro { margin-bottom: 26px; }
       .photo-frame { aspect-ratio: 3 / 2; }
       .catalog-caption { padding: 30px 16px 12px; }
     }
     @media (max-width: 720px), (orientation: landscape) and (hover: none) and (pointer: coarse) and (max-height: 520px) {
+      .gallery-hint { display: none; }
+      .gallery, .gallery.is-dragging {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        overflow: visible;
+        scroll-snap-type: none;
+        cursor: auto;
+      }
       :root {
         --footer-action-height: calc(61px + env(safe-area-inset-bottom, 0px));
         scroll-padding-bottom: var(--footer-action-height);
@@ -650,7 +657,23 @@
     const gallery = document.querySelector(".gallery");
     const cards = [...gallery.children];
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileCatalog = matchMedia(
+      "(max-width: 720px), (orientation: landscape) and (hover: none) and (pointer: coarse) and (max-height: 520px)",
+    );
     let drag = null;
+
+    function updateGalleryControls() {
+      if (mobileCatalog.matches) {
+        gallery.removeAttribute("tabindex");
+        gallery.removeAttribute("aria-describedby");
+      } else {
+        gallery.tabIndex = 0;
+        gallery.setAttribute("aria-describedby", "gallery-hint");
+      }
+    }
+
+    updateGalleryControls();
+    mobileCatalog.addEventListener("change", updateGalleryControls);
 
     function cardWidthWithGap() {
       return cards[1].offsetLeft - cards[0].offsetLeft;
@@ -668,12 +691,12 @@
     }
 
     gallery.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      if (mobileCatalog.matches || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
       event.preventDefault();
       goToCard(currentCardIndex() + (event.key === "ArrowRight" ? 1 : -1));
     });
     gallery.addEventListener("pointerdown", (event) => {
-      if (event.pointerType !== "mouse" || event.button !== 0 || event.target.closest("button")) return;
+      if (mobileCatalog.matches || event.pointerType !== "mouse" || event.button !== 0 || event.target.closest("button")) return;
       gallery.focus({ preventScroll: true });
       drag = { startX: event.clientX, startScroll: gallery.scrollLeft, startIndex: currentCardIndex() };
       gallery.classList.add("is-dragging");
@@ -693,7 +716,7 @@
       }
       drag = null;
       gallery.classList.remove("is-dragging");
-      goToCard(index);
+      if (!mobileCatalog.matches) goToCard(index);
     }
     gallery.addEventListener("pointerup", finishDrag);
     gallery.addEventListener("lostpointercapture", finishDrag);
